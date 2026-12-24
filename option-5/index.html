@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VEND Marketplace - Discover Independent Brands, Local Makers & Unique Finds – VEND Marketplace</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo"><img src="https://abc17419.sg-host.com/wp-content/uploads/2026/11/vend-logo.png" alt="VEND Marketplace"></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="shop.html" class="">Shop</a>
+        <a href="new-arrivals.html" class="">New Arrivals</a>
+        <a href="brands.html" class="">Brands</a>
+        <a href="locations.html" class="">Locations</a>
+        <a href="about.html" class="">About</a>
+        <a href="sell-with-vend.html" class="">Sell With VEND</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" data-search-toggle aria-label="Search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+        <a href="account.html" class="icon-btn">Sign In</a>
+        <a href="cart.html" class="icon-btn" aria-label="Cart"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> <span class="cart-pill" data-cart-count>0</span></a>
+        <button type="button" class="menu-toggle" data-menu-toggle>Menu</button>
+      </div>
+    </div>
+    <div class="search-drawer" id="search-drawer">
+      <div class="container">
+        <form class="search-drawer-form" action="shop.html" method="get">
+          <input type="search" name="q" placeholder="Search products, brands or categories...">
+          <button type="submit" class="btn btn-primary" style="padding:9px 18px;">Search</button>
+        </form>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav"><a href="shop.html">Shop</a>
+      <a href="new-arrivals.html">New Arrivals</a>
+      <a href="brands.html">Brands</a>
+      <a href="locations.html">Locations</a>
+      <a href="about.html">About</a>
+      <a href="sell-with-vend.html">Sell With VEND</a>
+      <a href="categories.html">Categories</a>
+      <a href="contact.html">Contact</a>
+      <a href="faq.html">FAQ</a>
+      <a href="account.html">Sign In</a></nav>
+  </header>
+
+  <main>
+    <section class="minimal-hero">
+      <div class="container minimal-hero-grid">
+        <div class="minimal-hero-copy">
+          <span class="eyebrow">Australian Makers · Online &amp; In Store</span>
+          <h1>Discover Something Different.</h1>
+          <p>Explore unique finds, independent brands and creations from local makers. Find something special at VEND Marketplace.</p>
+          <div class="hero-actions">
+            <a href="shop.html" class="btn btn-primary">Shop the Marketplace</a>
+            <a href="sell-with-vend.html" class="text-link">Become a Vendor</a>
+          </div>
+        </div>
+        <div class="minimal-hero-media">
+          <img src="https://abc17419.sg-host.com/wp-content/uploads/2026/11/2026-11-20_002738_140.png" alt="VEND Marketplace">
+        </div>
+      </div>
+    </section>
+
+    <div class="cat-text-bar">
+      <div class="container cat-text-inner">
+        <a href="shop.html?category=accessories">Accessories</a>
+        <a href="shop.html?category=beauty-wellbeing">Beauty & Wellbeing</a>
+        <a href="shop.html?category=antiques">Antiques</a>
+        <a href="shop.html?category=author">Author</a>
+        <a href="shop.html?category=clothing">Clothing</a>
+        <a href="shop.html?category=artists-designers">Artists & Designers</a>
+        <a href="shop.html?category=baby-kids">Baby & Kids</a>
+        <a href="shop.html?category=collectables">Collectables</a>
+        <a href="categories.html" style="color:var(--vend-orange);font-weight:600;">All Categories →</a>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>New Arrivals</h2>
+            <p>Discover the latest products from independent brands and local makers.</p>
+          </div>
+          <a href="shop.html" class="text-link">Explore All Products</a>
+        </div>
+        <div class="pill-filters" id="home-quick-pills">
+          <button type="button" class="pill-btn active" data-home-cat="all">All</button>
+          <button type="button" class="pill-btn" data-home-cat="accessories">Accessories</button>
+          <button type="button" class="pill-btn" data-home-cat="beauty-wellbeing">Beauty &amp; Wellbeing</button>
+          <button type="button" class="pill-btn" data-home-cat="antiques">Antiques</button>
+          <button type="button" class="pill-btn" data-home-cat="clothing">Clothing</button>
+          <button type="button" class="pill-btn" data-home-cat="author">Author</button>
+        </div>
+        <div class="grid-4" id="home-ecom-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Meet Our Brands</h2>
+            <p>Explore independent brands, creative businesses and unique finds from our VEND community.</p>
+          </div>
+          <a href="brands.html" class="text-link">Explore All Brands</a>
+        </div>
+        <div class="grid-4">
+        <a href="store.html?brand=ben" class="brand-card">
+          <div class="brand-monogram">B</div>
+          <strong style="font-size:15px;">ben</strong>
+          <span style="margin-left:auto;color:var(--vend-muted);font-size:13px;">→</span>
+        </a>
+        <a href="store.html?brand=angle" class="brand-card">
+          <div class="brand-monogram">A</div>
+          <strong style="font-size:15px;">Angle</strong>
+          <span style="margin-left:auto;color:var(--vend-muted);font-size:13px;">→</span>
+        </a>
+        <a href="store.html?brand=wue" class="brand-card">
+          <div class="brand-monogram">W</div>
+          <strong style="font-size:15px;">Wue</strong>
+          <span style="margin-left:auto;color:var(--vend-muted);font-size:13px;">→</span>
+        </a>
+        <a href="store.html?brand=yuwu" class="brand-card">
+          <div class="brand-monogram">Y</div>
+          <strong style="font-size:15px;">YUWU</strong>
+          <span style="margin-left:auto;color:var(--vend-muted);font-size:13px;">→</span>
+        </a>
+        <a href="store.html?brand=july" class="brand-card">
+          <div class="brand-monogram">J</div>
+          <strong style="font-size:15px;">July</strong>
+          <span style="margin-left:auto;color:var(--vend-muted);font-size:13px;">→</span>
+        </a>
+        <a href="store.html?brand=jerry" class="brand-card">
+          <div class="brand-monogram">J</div>
+          <strong style="font-size:15px;">jerry</strong>
+          <span style="margin-left:auto;color:var(--vend-muted);font-size:13px;">→</span>
+        </a>
+        <a href="store.html?brand=brayan" class="brand-card">
+          <div class="brand-monogram">B</div>
+          <strong style="font-size:15px;">brayan</strong>
+          <span style="margin-left:auto;color:var(--vend-muted);font-size:13px;">→</span>
+        </a>
+        <a href="store.html?brand=test-four" class="brand-card">
+          <div class="brand-monogram">TF</div>
+          <strong style="font-size:15px;">Test Four</strong>
+          <span style="margin-left:auto;color:var(--vend-muted);font-size:13px;">→</span>
+        </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Our Locations</h2>
+            <p>Two unique Brisbane destinations. Open 7 days with onsite parking.</p>
+          </div>
+          <a href="locations.html" class="text-link">All Locations</a>
+        </div>
+        <div class="grid-2">
+          <article class="location-card">
+            <div class="location-media"><img src="https://abc17419.sg-host.com/wp-content/uploads/2026/11/ScreenShot_2026-11-03_214940_107.png" alt="VEND Virginia"></div>
+            <div class="location-body">
+              <span class="eyebrow" style="margin:0;">Brisbane Northside</span>
+              <h3>VEND Virginia</h3>
+              <p style="margin:0;">1768 Sandgate Road, Virginia QLD 4014 · Open 7 Days · Onsite Parking</p>
+              <a href="locations.html#virginia" class="text-link" style="width:fit-content;margin-top:4px;">Explore Virginia</a>
+            </div>
+          </article>
+          <article class="location-card">
+            <div class="location-media"><img src="https://abc17419.sg-host.com/wp-content/uploads/2026/11/ScreenShot_2026-11-03_214954_036.png" alt="VEND Annerley"></div>
+            <div class="location-body">
+              <span class="eyebrow" style="margin:0;">Brisbane Southside</span>
+              <h3>VEND Annerley</h3>
+              <p style="margin:0;">Corner of Brisbane Street &amp; Ipswich Road, Annerley QLD 4103 · Open 7 Days · Onsite Parking</p>
+              <a href="locations.html#annerley" class="text-link" style="width:fit-content;margin-top:4px;">Explore Annerley</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container grid-2">
+        <div style="padding-right:24px;">
+          <span class="eyebrow">For Wholesale Buyers</span>
+          <h2>Discover Products. Connect with Independent Brands</h2>
+          <p>Explore a curated marketplace of independent Australian makers, creative businesses and unique products.</p>
+          <a href="buyer-registration.html" class="btn btn-primary">Create Buyer Account</a>
+        </div>
+        <div>
+          <span class="eyebrow">Grow With VEND</span>
+          <h2>Bring Your Brand to VEND</h2>
+          <p>Showcase your products, reach new customers and grow your business with VEND Marketplace.</p>
+          <a href="sell-with-vend.html" class="btn btn-secondary">Become a VEND Vendor</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid-4">
+        <div><span class="eyebrow">01 Discover</span><h3>Local Makers</h3><p style="font-size:13.5px;margin:0;">Handmade products and original finds from independent Australian artists.</p></div>
+        <div><span class="eyebrow">02 Eat &amp; Enjoy</span><h3>Cafe &amp; Dining</h3><p style="font-size:13.5px;margin:0;">Great coffee and delicious food to make your visit even more enjoyable.</p></div>
+        <div><span class="eyebrow">03 Get Involved</span><h3>Workshops &amp; Events</h3><p style="font-size:13.5px;margin:0;">Creative workshops, meet the makers and community events.</p></div>
+        <div><span class="eyebrow">04 Make Memories</span><h3>Family Friendly</h3><p style="font-size:13.5px;margin:0;">Bring family and friends for a relaxed day of shopping and discovery.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html"><img src="https://abc17419.sg-host.com/wp-content/uploads/2026/11/vend-logo-dark.png" alt="VEND Marketplace" class="footer-logo"></a>
+          <p>Discover local makers, independent brands and unique finds at VEND Marketplace.</p>
+          <p style="font-size:13.5px;margin-top:14px;">
+            <a href="https://www.facebook.com/vendmarketplace/?modal=admin_todo_tour" target="_blank" rel="noopener" style="margin-right:16px;text-decoration:underline;color:#fff;">Facebook</a>
+            <a href="https://www.instagram.com/vendmarketplace/" target="_blank" rel="noopener" style="text-decoration:underline;color:#fff;">Instagram</a>
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>SHOP</h4>
+          <a href="shop.html">All Products</a>
+          <a href="brands.html">All Brands</a>
+          <a href="categories.html">Categories</a>
+          <a href="new-arrivals.html">New Arrivals</a>
+        </div>
+        <div class="footer-col">
+          <h4>SUPPORT</h4>
+          <a href="account.html">My Account</a>
+          <a href="buyer-registration.html">Buyer Registration</a>
+          <a href="faq.html">FAQ</a>
+          <a href="shipping.html">Shipping &amp; Delivery</a>
+          <a href="returns.html">Returns &amp; Refunds</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>ABOUT VEND</h4>
+          <a href="about.html">About Us</a>
+          <a href="locations.html">Locations</a>
+          <a href="sell-with-vend.html">Sell With VEND</a>
+          <a href="terms.html">Terms &amp; Conditions</a>
+          <a href="privacy.html">Privacy Policy</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 • VEND Marketplace • All Rights Reserved</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/data.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
