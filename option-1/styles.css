@@ -344,6 +344,7 @@ p { margin: 0 0 1rem; color: var(--vend-muted); }
 .exp-media { aspect-ratio: 4/3; background: #E8E2DB; overflow: hidden; }
 .exp-media img { width: 100%; height: 100%; object-fit: cover; }
 .exp-body { padding: 20px; }
+.loc-map-frame { width: 100%; height: 210px; border: 1px solid var(--vend-border); border-radius: var(--radius); background: var(--vend-beige); }
 
 /* Shop Layout — Left Sidebar */
 .shop-layout { display: grid; grid-template-columns: 260px 1fr; gap: 32px; align-items: start; }
