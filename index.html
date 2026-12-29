@@ -3,111 +3,115 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VEND Marketplace — Design Strategy &amp; 5 Australian Layout Proposals</title>
+  <title>VEND Marketplace — Website Redesign Proposal</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap');
-    :root { --orange:#F05A28; --orange-h:#D9431D; --cream:#F7F3EE; --beige:#F4EEE7; --border:#E8E1D8; --ink:#111111; --dark:#252525; --muted:#5F5F5F; }
+    :root { --orange:#F05A28; --orange-h:#D9431D; --cream:#F7F3EE; --beige:#F4EEE7; --border:#E8E1D8; --ink:#141414; --dark:#252525; --muted:#5F5F5F; }
     * { box-sizing:border-box; }
     html { scroll-behavior:smooth; }
-    body { margin:0; background:var(--cream); color:var(--dark); font-family:'Work Sans', -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; line-height:1.62; -webkit-font-smoothing:antialiased; }
+    body { margin:0; background:var(--cream); color:var(--dark); font-family:'Work Sans', -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased; }
     a:focus-visible, button:focus-visible { outline:2px solid var(--orange); outline-offset:2px; }
-    .wrap { max-width:1280px; margin:0 auto; padding:36px 24px 80px; }
+    .wrap { max-width:1240px; margin:0 auto; padding:36px 24px 88px; }
 
-    /* Top Brand Bar */
-    .hub-head { display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap; margin-bottom:24px; padding-bottom:20px; border-bottom:1px solid var(--border); }
+    /* Proposal Masthead */
+    .hub-head { display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap; margin-bottom:28px; padding-bottom:20px; border-bottom:1px solid var(--border); }
     .hub-head-left { display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
-    .hub-head img { height:46px; width:auto; }
+    .hub-head img { height:44px; width:auto; }
+    .proposal-meta { font-size:12px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); border-left:1px solid var(--border); padding-left:16px; }
     .hub-head-right { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
-    .swatches-bar { display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
-    .sw { display:inline-flex; align-items:center; gap:5px; background:#fff; border:1px solid var(--border); padding:3px 9px; border-radius:999px; }
-    .dot { width:12px; height:12px; border-radius:50%; border:1px solid rgba(0,0,0,0.12); }
 
     /* Bilingual Switcher */
     .lang-switch { display:inline-flex; background:#fff; border:1px solid var(--border); border-radius:999px; padding:3px; gap:3px; }
-    .lang-btn { border:none; background:transparent; color:var(--dark); font-family:inherit; font-size:12.5px; font-weight:700; padding:6px 14px; border-radius:999px; cursor:pointer; transition:all 0.15s; }
+    .lang-btn { border:none; background:transparent; color:var(--dark); font-family:inherit; font-size:12.5px; font-weight:600; padding:6px 14px; border-radius:999px; cursor:pointer; transition:all 0.15s; }
     .lang-btn.active { background:var(--orange); color:#fff; }
     .lang-btn:not(.active):hover { color:var(--orange); }
 
-    /* Language Visibility — Always wins over component display rules */
+    /* Language Visibility */
     body:not(.lang-zh) [data-lang="zh"] { display:none !important; }
     body.lang-zh [data-lang="en"] { display:none !important; }
 
     /* Jump Nav */
-    .jump-nav { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:36px; }
-    .jump-nav a { font-size:13px; font-weight:600; color:var(--dark); background:#fff; border:1px solid var(--border); padding:7px 14px; border-radius:999px; text-decoration:none; }
-    .jump-nav a:hover { border-color:var(--orange); color:var(--orange); }
+    .jump-nav { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:44px; }
+    .jump-links { display:flex; gap:8px; flex-wrap:wrap; }
+    .jump-links a { font-size:13px; font-weight:600; color:var(--dark); background:#fff; border:1px solid var(--border); padding:7px 14px; border-radius:999px; text-decoration:none; }
+    .jump-links a:hover { border-color:var(--orange); color:var(--orange); }
+    .swatches-bar { display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+    .sw { display:inline-flex; align-items:center; gap:5px; background:#fff; border:1px solid var(--border); padding:3px 9px; border-radius:999px; }
+    .dot { width:11px; height:11px; border-radius:50%; border:1px solid rgba(0,0,0,0.12); }
 
-    .eyebrow { display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--orange); margin-bottom:6px; }
-    h1 { font-family:'Rubik', sans-serif; font-size:clamp(1.85rem,3.4vw,2.65rem); line-height:1.15; margin:0 0 12px; color:var(--ink); }
-    h2.sec-title { font-family:'Rubik', sans-serif; font-size:clamp(1.4rem,2.3vw,1.9rem); margin:0 0 8px; color:var(--ink); }
-    .lead { max-width:860px; color:var(--muted); margin:0 0 36px; font-size:15.5px; }
-    .block { margin-bottom:56px; }
+    /* Typography */
+    .eyebrow { display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--orange); margin-bottom:8px; }
+    h1 { font-family:'Rubik', sans-serif; font-size:clamp(2rem,3.6vw,2.85rem); line-height:1.14; margin:0 0 14px; color:var(--ink); letter-spacing:-0.015em; }
+    h2.sec-title { font-family:'Rubik', sans-serif; font-size:clamp(1.45rem,2.3vw,1.9rem); margin:0 0 8px; color:var(--ink); }
+    .lead { max-width:800px; color:var(--muted); margin:0 0 44px; font-size:16px; }
+    .block { margin-bottom:64px; }
 
-    /* Pillars Grid */
-    .pillars-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:20px; }
-    .pillar-card { background:#fff; border:1px solid var(--border); border-radius:14px; padding:26px; display:flex; flex-direction:column; gap:10px; }
-    .pillar-num { font-family:'Rubik', sans-serif; font-size:11.5px; font-weight:700; color:var(--orange); letter-spacing:0.08em; text-transform:uppercase; }
+    /* Approach Cards */
+    .pillars-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:24px; }
+    .pillar-card { background:#fff; border:1px solid var(--border); border-radius:14px; padding:28px; display:flex; flex-direction:column; gap:10px; }
+    .pillar-num { font-family:'Rubik', sans-serif; font-size:12px; font-weight:700; color:var(--orange); letter-spacing:0.06em; }
     .pillar-card h3 { font-family:'Rubik', sans-serif; font-size:1.15rem; margin:0; color:var(--ink); }
-    .pillar-card p { margin:0; font-size:14px; color:var(--muted); }
-    .pillar-points { margin:6px 0 0; padding-left:18px; font-size:13.5px; color:var(--dark); }
-    .pillar-points li { margin-bottom:6px; }
+    .pillar-card p { margin:0; font-size:14.2px; color:var(--muted); }
 
-    /* UX Rules Strip */
+    /* Key Deliverables Strip */
     .ux-strip { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:18px; }
     .ux-item { background:var(--beige); border:1px solid var(--border); border-radius:12px; padding:18px 20px; }
     .ux-item strong { display:block; font-family:'Rubik', sans-serif; font-size:14px; color:var(--ink); margin-bottom:4px; }
     .ux-item span { font-size:13px; color:var(--muted); }
 
     /* 5 Layout Cards */
-    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:20px; }
-    .card { background:#fff; border:1px solid var(--border); border-radius:14px; padding:24px; display:flex; flex-direction:column; gap:10px; }
+    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:24px; }
+    .card { background:#fff; border:1px solid var(--border); border-radius:14px; padding:26px; display:flex; flex-direction:column; gap:10px; }
     .card.featured { border:2px solid var(--orange); box-shadow:0 12px 28px rgba(240,90,40,0.08); }
-    .tag { display:inline-block; font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; padding:4px 10px; border-radius:999px; background:var(--cream); color:var(--orange); width:fit-content; }
+    .tag { display:inline-block; font-size:11px; font-weight:700; letter-spacing:0.07em; text-transform:uppercase; padding:4px 10px; border-radius:999px; background:var(--cream); color:var(--orange); width:fit-content; }
     .card.featured .tag { background:var(--orange); color:#fff; }
     .card h3 { font-family:'Rubik', sans-serif; font-size:1.3rem; margin:0; color:var(--ink); }
     .sub-name { font-size:13px; font-weight:600; color:var(--orange); margin-top:-6px; }
     .card p { margin:0; color:var(--muted); font-size:14px; }
-    .rationale-box { background:var(--cream); border-left:3px solid var(--orange); padding:10px 12px; border-radius:0 8px 8px 0; font-size:13px; color:var(--dark); margin:4px 0; }
-    .rationale-box strong { display:block; font-size:11.5px; text-transform:uppercase; letter-spacing:0.05em; color:var(--orange); margin-bottom:2px; }
-    .meta-list { margin:2px 0 6px; padding-left:18px; font-size:13px; color:var(--muted); }
-    .meta-list li { margin-bottom:4px; }
-    .btn { display:inline-flex; align-items:center; justify-content:center; padding:11px 18px; border-radius:8px; background:var(--orange); color:#fff; font-weight:600; font-size:14px; text-decoration:none; margin-top:auto; }
+    .rationale-box { background:var(--cream); border-left:3px solid var(--orange); padding:11px 13px; border-radius:0 8px 8px 0; font-size:13.2px; color:var(--dark); margin:4px 0 8px; }
+    .rationale-box strong { display:block; font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:var(--orange); margin-bottom:3px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:12px 18px; border-radius:8px; background:var(--orange); color:#fff; font-weight:600; font-size:14px; text-decoration:none; margin-top:auto; transition:background 0.15s; }
     .btn:hover { background:var(--orange-h); }
 
-    /* Comparison Matrix Table */
-    .table-wrap { background:#fff; border:1px solid var(--border); border-radius:14px; overflow-x:auto; margin-top:18px; }
-    table { width:100%; border-collapse:collapse; font-size:13.5px; min-width:720px; }
+    /* Comparison Table */
+    .table-wrap { background:#fff; border:1px solid var(--border); border-radius:14px; overflow-x:auto; margin-top:20px; }
+    table { width:100%; border-collapse:collapse; font-size:13.5px; min-width:740px; }
     th, td { padding:14px 16px; text-align:left; border-bottom:1px solid var(--border); }
     th { background:var(--beige); font-family:'Rubik', sans-serif; font-size:13px; color:var(--ink); }
     tr:last-child td { border-bottom:none; }
-    .stars { color:var(--orange); letter-spacing:1px; font-weight:700; }
     .highlight-col { background:#FFF8F5; font-weight:600; }
+    .lvl-high { color:var(--orange); font-weight:700; }
+    .lvl-mid { color:var(--dark); font-weight:500; }
 
-    /* Sitemap */
-    .pages-box { background:#fff; border:1px solid var(--border); border-radius:14px; padding:28px; }
-    .pages-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:10px; margin-top:16px; }
+    /* Sitemap & Next Steps */
+    .pages-box { background:#fff; border:1px solid var(--border); border-radius:14px; padding:28px; margin-bottom:44px; }
+    .pages-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; margin-top:18px; }
     .page-chip { border:1px solid var(--border); border-radius:9px; padding:10px 12px; font-size:13px; display:flex; flex-direction:column; gap:6px; background:var(--cream); }
     .page-links { display:flex; gap:10px; flex-wrap:wrap; }
     .page-links a { font-size:12.5px; font-weight:700; color:var(--orange); text-decoration:none; }
     .page-links a:hover { text-decoration:underline; }
 
-    @media (max-width:1020px) { .pillars-grid, .grid { grid-template-columns:repeat(2,1fr); } .ux-strip { grid-template-columns:repeat(2,1fr); } }
-    @media (max-width:680px) { .pillars-grid, .grid, .ux-strip { grid-template-columns:1fr; } }
+    .next-steps { background:var(--ink); color:#fff; border-radius:14px; padding:32px; display:grid; grid-template-columns:1.1fr 2fr; gap:32px; align-items:center; }
+    .next-steps h3 { font-family:'Rubik', sans-serif; color:#fff; margin:0 0 6px; font-size:1.35rem; }
+    .next-steps p { margin:0; color:#C8C4BE; font-size:14px; }
+    .steps-row { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .step-box { background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:16px; }
+    .step-box span { display:block; font-size:11px; font-weight:700; color:#FF9B76; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:4px; }
+    .step-box strong { display:block; font-size:14px; color:#fff; margin-bottom:4px; }
+    .step-box small { display:block; font-size:12.5px; color:#C8C4BE; line-height:1.5; }
+
+    @media (max-width:1020px) { .pillars-grid, .grid { grid-template-columns:repeat(2,1fr); } .ux-strip { grid-template-columns:repeat(2,1fr); } .next-steps { grid-template-columns:1fr; } }
+    @media (max-width:680px) { .pillars-grid, .grid, .ux-strip, .steps-row { grid-template-columns:1fr; } .proposal-meta { border-left:none; padding-left:0; } }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="hub-head">
+    <header class="hub-head">
       <div class="hub-head-left">
         <img src="https://abc17419.sg-host.com/wp-content/uploads/2026/11/vend-logo.png" alt="VEND Marketplace">
-        <div class="swatches-bar">
-          <span data-lang="en">Brand Palette:</span>
-          <span data-lang="zh">保留原品牌色系：</span>
-          <span class="sw"><span class="dot" style="background:#F05A28"></span>#F05A28</span>
-          <span class="sw"><span class="dot" style="background:#F7F3EE"></span>#F7F3EE</span>
-          <span class="sw"><span class="dot" style="background:#F4EEE7"></span>#F4EEE7</span>
-          <span class="sw"><span class="dot" style="background:#E8E1D8"></span>#E8E1D8</span>
-          <span class="sw"><span class="dot" style="background:#FFFFFF"></span>#FFFFFF</span>
+        <div class="proposal-meta">
+          <span data-lang="en">Website Redesign Proposal · Prepared for VEND Marketplace</span>
+          <span data-lang="zh">官网改版设计提案 · VEND Marketplace 专属方案</span>
         </div>
       </div>
       <div class="hub-head-right">
@@ -116,285 +120,246 @@
           <button type="button" class="lang-btn" data-set-lang="zh">中文版</button>
         </div>
       </div>
+    </header>
+
+    <div class="jump-nav">
+      <nav class="jump-links" aria-label="Proposal sections">
+        <a href="#approach"><span data-lang="en">01 Our Approach</span><span data-lang="zh">01 改版思路</span></a>
+        <a href="#directions"><span data-lang="en">02 Layout Directions</span><span data-lang="zh">02 五套排版方向</span></a>
+        <a href="#comparison"><span data-lang="en">03 Comparison</span><span data-lang="zh">03 方案对比</span></a>
+        <a href="#prototype"><span data-lang="en">04 Full Page Directory</span><span data-lang="zh">04 全站页面目录</span></a>
+      </nav>
+      <div class="swatches-bar">
+        <span data-lang="en">Retained Brand Palette:</span>
+        <span data-lang="zh">保留原品牌色系：</span>
+        <span class="sw"><span class="dot" style="background:#F05A28"></span>#F05A28</span>
+        <span class="sw"><span class="dot" style="background:#F7F3EE"></span>#F7F3EE</span>
+        <span class="sw"><span class="dot" style="background:#F4EEE7"></span>#F4EEE7</span>
+        <span class="sw"><span class="dot" style="background:#E8E1D8"></span>#E8E1D8</span>
+        <span class="sw"><span class="dot" style="background:#FFFFFF"></span>#FFFFFF</span>
+      </div>
     </div>
 
-    <nav class="jump-nav" aria-label="Proposal sections">
-      <a href="#rationale"><span data-lang="en">01 Design Strategy &amp; UX</span><span data-lang="zh">01 设计思路与原理</span></a>
-      <a href="#versions"><span data-lang="en">02 5 Layout Editions</span><span data-lang="zh">02 五套命名方案预览</span></a>
-      <a href="#matrix"><span data-lang="en">03 Decision Matrix</span><span data-lang="zh">03 老板选型对照表</span></a>
-      <a href="#sitemap"><span data-lang="en">04 All 20 Pages</span><span data-lang="zh">04 全站 20 页直达</span></a>
-    </nav>
+    <span class="eyebrow" data-lang="en">Design &amp; UX Direction</span>
+    <span class="eyebrow" data-lang="zh">设计方向与用户体验提案</span>
 
-    <span class="eyebrow" data-lang="en">VEND Marketplace · Australian UX Redesign Proposal</span>
-    <span class="eyebrow" data-lang="zh">VEND Marketplace · 澳洲本土化 UI/UX 重构提案</span>
+    <h1 data-lang="en">A simpler, more intuitive online home for VEND Marketplace.</h1>
+    <h1 data-lang="zh">为 VEND Marketplace 打造更简洁、更符合澳洲购物习惯的线上体验。</h1>
 
-    <h1 data-lang="en">Same Brand, Logo &amp; Content — 5 Australian Layout Editions</h1>
-    <h1 data-lang="zh">保留原品牌色、Logo 与内容 — 5 套澳洲排版方案</h1>
+    <p class="lead" data-lang="en">VEND already has a strong brand identity and a loyal Brisbane community. The goal of this redesign isn’t to reinvent who you are—it’s to strip back unnecessary clutter so shoppers can discover local makers, browse products, and plan a store visit effortlessly. Every layout below retains your exact brand colours, logos, typography, imagery, and copy.</p>
+    <p class="lead" data-lang="zh">VEND 现有的品牌色、识别度与布里斯班本地社区口碑已经非常扎实。这次改版不需要推翻重来，核心在于帮网站做减法——去掉冗余的视觉干扰，让顾客更轻松自然地发现本土品牌、选购商品并规划门店到访。以下五套可交互方案均严格沿用原版品牌色系、Logo、字体、实景图片与全部原文案。</p>
 
-    <p class="lead" data-lang="en">Every edition strictly preserves VEND Marketplace’s signature colour palette, original logos, <code>Rubik</code> + <code>Work Sans</code> typography, and real site content. Built from <strong>Brisbane regional culture, mainstream Australian e-commerce psychology, and proven UI/UX principles</strong>, each option includes all 20 interactive pages (100 HTML pages total).</p>
-    <p class="lead" data-lang="zh">严格保留 VEND 原版品牌色系、原版 Logo、<code>Rubik</code> + <code>Work Sans</code> 字体与全部真实内容素材。本方案从 <strong>澳洲布里斯班本土文化、主流澳洲电商消费心智与专业 UI/UX 原理</strong> 出发，提供 5 套差异化排版方案（每套完整复刻 20 个可交互页面，共 100 页）。</p>
-
-    <!-- 01. DESIGN RATIONALE & PRINCIPLES -->
-    <section class="block" id="rationale">
-      <span class="eyebrow">01 · Design Strategy &amp; UX Principles</span>
-      <h2 class="sec-title" data-lang="en">Why We Designed It This Way</h2>
-      <h2 class="sec-title" data-lang="zh">为什么这样设计？核心思路与原理</h2>
-      <p style="margin:0;color:var(--muted);max-width:820px;" data-lang="en">Rather than discarding existing brand equity, we reduced visual noise, simplified information hierarchy, and aligned every shopping flow with how everyday Australians browse and buy online.</p>
-      <p style="margin:0;color:var(--muted);max-width:820px;" data-lang="zh">不推翻既有品牌资产，而是通过信息降噪、结构重组和本土化购物路径，把原站从“模板堆砌感”升级为澳洲本地消费者一眼信任的现代市集电商。</p>
+    <!-- 01. OUR APPROACH -->
+    <section class="block" id="approach">
+      <span class="eyebrow" data-lang="en">01 · Our Approach</span>
+      <span class="eyebrow" data-lang="zh">01 · 改版思路</span>
+      <h2 class="sec-title" data-lang="en">What we focused on improving</h2>
+      <h2 class="sec-title" data-lang="zh">我们重点解决的三个体验问题</h2>
 
       <div class="pillars-grid">
         <article class="pillar-card">
-          <span class="pillar-num">Pillar 01 · Australian &amp; Brisbane Context</span>
-          <h3 data-lang="en">Sunlit Brisbane Lifestyle</h3>
-          <h3 data-lang="zh">澳洲地域与布里斯班生活感</h3>
-          <p data-lang="en">Queensland shoppers value warmth, authenticity, and laid-back community connection—online and in store.</p>
-          <p data-lang="zh">布里斯班消费文化强调阳光、松弛（Laid-back）、社区感与实用主义。</p>
-          <ul class="pillar-points" data-lang="en">
-            <li><strong>Refined colour balance:</strong> Keeps VEND’s signature terracotta-orange (<code>#F05A28</code>) and warm cream (<code>#F7F3EE</code>), while dedicating 75%+ of the canvas to clean white and cream so orange guides attention instead of overwhelming.</li>
-            <li><strong>Practical local cues upfront:</strong> Virginia (Northside) &amp; Annerley (Southside) <code>Open 7 Days</code>, <code>Onsite Parking</code>, and direct Google Maps links are scannable at a glance.</li>
-          </ul>
-          <ul class="pillar-points" data-lang="zh">
-            <li><strong>色系降噪升级：</strong>保留 VEND 焦橙（<code>#F05A28</code>）与暖米肤色（<code>#F7F3EE</code>），将 75%+ 面积还给纯白与暖米留白，焦橙只用于核心按钮与焦点，呈现澳洲中高端生活品牌质感。</li>
-            <li><strong>双门店实用信息前置：</strong>把 Virginia（北区）与 Annerley（南区）的 <code>Open 7 Days</code>、<code>Onsite Parking</code> 与地图导航做成一眼可读的实用标签。</li>
-          </ul>
+          <span class="pillar-num">01</span>
+          <h3 data-lang="en">Keep the brand warmth, remove the visual heaviness</h3>
+          <h3 data-lang="zh">保留品牌温度，大幅降低视觉压迫感</h3>
+          <p data-lang="en">VEND’s burnt orange and warm cream palette feels genuinely Queensland. Rather than changing your colours, we gave white and cream surfaces far more breathing room and reserved orange strictly for key actions—shifting the feel from promotional to curated boutique.</p>
+          <p data-lang="zh">VEND 的焦橙与暖米色非常契合昆士兰的阳光与手作氛围。我们没有改动品牌色，而是将大部分页面空间还给纯白与暖米留白，让橙色只落在核心按钮与交互焦点上，整体立刻从“促销模板感”升级为“精品本土市集感”。</p>
         </article>
 
         <article class="pillar-card">
-          <span class="pillar-num">Pillar 02 · Mainstream AU E-Commerce</span>
-          <h3 data-lang="en">How Australians Shop Online</h3>
-          <h3 data-lang="zh">澳洲主流电商消费心智</h3>
-          <p data-lang="en">Benchmarked against Country Road, Hardtofind, Temple &amp; Webster, and Seed Heritage.</p>
-          <p data-lang="zh">对标 Country Road、Hardtofind、Temple &amp; Webster、Seed Heritage 的主流习惯。</p>
-          <ul class="pillar-points" data-lang="en">
-            <li><strong>Zero hard-sell clutter:</strong> Australian shoppers distrust noisy banners and competing CTAs. Every section has one clear primary action and generous whitespace.</li>
-            <li><strong>3-second scanning &amp; transparency:</strong> Removed redundant <code>Home</code> links (logo returns home), surfaced clear AUD pricing, direct vendor dispatch, and ACL-aligned returns.</li>
-          </ul>
-          <ul class="pillar-points" data-lang="zh">
-            <li><strong>反噪音、反强推销：</strong>去掉冗余营销标语与竞争按钮，每屏只留 1 个明确主 CTA，让真实商品和手作人说话。</li>
-            <li><strong>3 秒高效扫描与透明信任：</strong>取消多余 <code>Home</code>（点 Logo 回首页），明确标示 AUD 价格、独立商家直发与 ACL 退换货流程。</li>
-          </ul>
+          <span class="pillar-num">02</span>
+          <h3 data-lang="en">Match how Australian shoppers browse online</h3>
+          <h3 data-lang="zh">贴合澳洲主流消费者的网购直觉</h3>
+          <p data-lang="en">Local shoppers respond to clarity over noise. We trimmed top-level navigation, surfaced AUD pricing and category pathways early, brought Virginia (Northside) and Annerley (Southside) visiting details upfront, and made multi-vendor shipping and returns straightforward to read.</p>
+          <p data-lang="zh">澳洲消费者偏好直接、透明、无推销压迫感的购物体验。我们精简了顶栏菜单，让分类入口与 AUD 价格更早出现，把 Virginia（北区）和 Annerley（南区）的营业与停车信息前置，并用清晰步骤说明多商家独立发货与退换货流程。</p>
         </article>
 
         <article class="pillar-card">
-          <span class="pillar-num">Pillar 03 · Multi-Vendor UI/UX Craft</span>
-          <h3 data-lang="en">Taming Multi-Vendor Assets</h3>
-          <h3 data-lang="zh">解决多商家图源与交互规范</h3>
-          <p data-lang="en">Independent makers upload photos with varied lighting, crops, and white margins—our card system unifies them.</p>
-          <p data-lang="zh">针对 VEND 多商家上传素材不统一的真实痛点，用系统规则兜底美感。</p>
-          <ul class="pillar-points" data-lang="en">
-            <li><strong>Uniform 1:1 crop + warm hairline border:</strong> All 5 editions use a crisp <code>1px solid #E8E1D8</code> card border with rounded corners so varied vendor photos align like a curated retail shelf.</li>
-            <li><strong>Staging bugs fixed:</strong> Working per-brand storefront filtering, fixed 404 contact links, corrected Annerley Southside label, and WCAG 2.1 keyboard focus rings.</li>
-          </ul>
-          <ul class="pillar-points" data-lang="zh">
-            <li><strong>统一 1:1 满框 + 整卡暖灰细边框：</strong>所有 5 版统一 <code>1px solid #E8E1D8</code> 整卡边框与圆角，优雅消化带白边或比例不一的商家原图。</li>
-            <li><strong>真实交互与无障碍修复：</strong>修复商家店铺过滤、404 死链、Annerley 南区标注，全站补齐 WCAG <code>:focus-visible</code> 焦点环。</li>
-          </ul>
+          <span class="pillar-num">03</span>
+          <h3 data-lang="en">Create consistency across independent makers</h3>
+          <h3 data-lang="zh">把多商家的不同图片统一成整齐货架</h3>
+          <p data-lang="en">In a multi-vendor marketplace, every maker uploads slightly different photography—varying crops, lighting, and white margins. Using uniform 1:1 framing with a subtle warm hairline card border keeps the entire catalogue looking cohesive and retail-ready.</p>
+          <p data-lang="zh">多商家平台最大的视觉难点是各品牌上传的商品图比例、底色与白边参差不齐。我们通过统一的 1:1 裁切比例搭配极细暖灰整卡边框，在不增加厚重感的前提下，让所有商品自然对齐，呈现出成熟电商的陈列质感。</p>
         </article>
       </div>
 
       <div class="ux-strip">
         <div class="ux-item">
-          <strong data-lang="en">Hick’s Law</strong><strong data-lang="zh">希克定律 (Hick’s Law)</strong>
-          <span data-lang="en">Streamlined top navigation to 5–7 clear items, reducing decision friction on entry.</span>
-          <span data-lang="zh">顶栏导航收敛至 5–7 项，大幅降低首次进站的决策摩擦。</span>
+          <strong data-lang="en">Streamlined Navigation</strong><strong data-lang="zh">精简导航结构</strong>
+          <span data-lang="en">Fewer competing links so new visitors immediately know where to go.</span>
+          <span data-lang="zh">收敛顶栏入口，去掉冗余选项，新访客进站即可快速定位。</span>
         </div>
         <div class="ux-item">
-          <strong data-lang="en">Gestalt Principles</strong><strong data-lang="zh">格式塔原则 (Gestalt)</strong>
-          <span data-lang="en">Consistent 8pt spacing, unified card borders, and clear orange hover feedback.</span>
-          <span data-lang="zh">8pt 间距体系 + 统一卡片边界与悬停暖橙反馈，网格井然有序。</span>
+          <strong data-lang="en">Faster Path to Purchase</strong><strong data-lang="zh">缩短加购路径</strong>
+          <span data-lang="en">Quick category filtering and clean Add-to-Cart directly from product grids.</span>
+          <span data-lang="zh">列表页支持实时筛选与直接加购，减少多余页面跳转。</span>
         </div>
         <div class="ux-item">
-          <strong data-lang="en">Fitts’s Law</strong><strong data-lang="zh">菲茨定律 (Fitts’s Law)</strong>
-          <span data-lang="en">Direct Add-to-Cart on cards (flush frosted <code>+ Quick Add</code> in V4/V5) cuts extra clicks.</span>
-          <span data-lang="zh">卡片直达加购（V4/V5 贴底毛玻璃 <code>+ Quick Add</code>），减少跳转阻力。</span>
+          <strong data-lang="en">Stronger Storefront Experience</strong><strong data-lang="zh">强化双门店导览</strong>
+          <span data-lang="en">Upgraded Locations &amp; About pages with real Brisbane imagery and embedded maps.</span>
+          <span data-lang="zh">Locations 与 About 页升级为图文分栏并嵌入地图，兼顾线上与到店。</span>
         </div>
         <div class="ux-item">
-          <strong data-lang="en">Zero-Error QA</strong><strong data-lang="zh">零错 QA 标准</strong>
-          <span data-lang="en">Verified across all 5 editions at 1280px: 0 console errors, 0 broken images, 0 overflow.</span>
-          <span data-lang="zh">全 5 版 1280px 实测：0 报错、0 裂图、0 导航换行、0 横向溢出。</span>
+          <strong data-lang="en">Key Site Fixes Included</strong><strong data-lang="zh">同步修复现有断点</strong>
+          <span data-lang="en">Proper per-brand storefront filtering, corrected Southside labelling, and fixed links.</span>
+          <span data-lang="zh">修复商家店铺页筛选、修正 Annerley 南区标注及失效内链。</span>
         </div>
       </div>
     </section>
 
-    <!-- 02. FIVE NAMED LAYOUT EDITIONS -->
-    <section class="block" id="versions">
-      <span class="eyebrow">02 · 5 Named Layout Editions</span>
-      <h2 class="sec-title" data-lang="en">5 Layout Proposals (Brand-Led to Commerce-First)</h2>
-      <h2 class="sec-title" data-lang="zh">五套命名排版方案（按品牌展示 ↔ 高效电商梯度展开）</h2>
-      <p style="margin:0;color:var(--muted);max-width:820px;" data-lang="en">Each edition includes all 20 pages. Click any version below to explore, and use the floating bottom-right switcher to compare V1–V5 on the exact same page.</p>
-      <p style="margin:0;color:var(--muted);max-width:820px;" data-lang="zh">每套方案包含完整 20 页，点击下方按钮即可实时交互预览，右下角悬浮条支持在任意页面一键切换 V1–V5 对比。</p>
+    <!-- 02. FIVE LAYOUT DIRECTIONS -->
+    <section class="block" id="directions">
+      <span class="eyebrow" data-lang="en">02 · Layout Directions</span>
+      <span class="eyebrow" data-lang="zh">02 · 五套排版方向</span>
+      <h2 class="sec-title" data-lang="en">Five interactive directions to review</h2>
+      <h2 class="sec-title" data-lang="zh">五套可交互排版方案（支持全站 20 页实时体验）</h2>
+      <p style="margin:0;color:var(--muted);max-width:780px;" data-lang="en">Each option is a complete clickable prototype. Open any version below and use the floating switcher in the bottom-right corner to compare all five layouts on the exact same page.</p>
+      <p style="margin:0;color:var(--muted);max-width:780px;" data-lang="zh">每套方案均包含完整 20 个可交互页面。点进任意版本后，都可以通过页面右下角的悬浮切换条，在同一页面上直接对比五套排版效果。</p>
 
       <div class="grid">
         <article class="card">
-          <span class="tag">Version 01</span>
+          <span class="tag">Option 01</span>
           <h3>Brisbane Classic</h3>
-          <div class="sub-name"><span data-lang="en">Balanced &amp; Familiar</span><span data-lang="zh">经典对称版</span></div>
-          <p data-lang="en">Clean single-row nav, 50/50 split hero, structured 4-column grids, and left-sidebar Shop filtering.</p>
-          <p data-lang="zh">单行清爽导航 + 50/50 左右分栏 Hero + 4 列规整商品卡片与左侧筛选商城。</p>
+          <div class="sub-name"><span data-lang="en">Balanced &amp; Approachable</span><span data-lang="zh">经典均衡版</span></div>
+          <p data-lang="en">Clean single-row header, balanced 50/50 split hero, four-column product grids, and traditional left-hand shop filters.</p>
+          <p data-lang="zh">单行清爽导航、50/50 左右分栏首屏、四列规整商品网格与经典左侧筛选商城。</p>
           <div class="rationale-box">
-            <strong data-lang="en">Why This Works</strong><strong data-lang="zh">设计思路 Why</strong>
-            <span data-lang="en">Follows natural Z-pattern scanning with zero learning curve for shoppers aged 25–65—the smoothest transition for existing customers.</span>
-            <span data-lang="zh">符合标准 Z 型扫视与多年龄段（25–65岁）心理安全感，零学习成本，老客户过渡最平滑。</span>
+            <strong data-lang="en">Agency Recommendation</strong><strong data-lang="zh">提案建议</strong>
+            <span data-lang="en">Effortless and familiar for shoppers of every age. A safe, well-proportioned upgrade that feels immediately comfortable for returning customers.</span>
+            <span data-lang="zh">全年龄段零学习成本，结构稳妥耐看，非常适合希望平稳升级、兼顾品牌与零售的节奏。</span>
           </div>
-          <ul class="meta-list">
-            <li data-lang="en"><strong>Best for:</strong> Steady brand + retail balance across all age groups.</li>
-            <li data-lang="zh"><strong>最适合：</strong>稳健升级、兼顾品牌介绍与线上购物。</li>
-          </ul>
-          <a href="option-1/index.html" class="btn">Preview V1 Brisbane Classic →</a>
+          <a href="option-1/index.html" class="btn"><span data-lang="en">View Brisbane Classic →</span><span data-lang="zh">预览 V1 经典均衡版 →</span></a>
         </article>
 
         <article class="card">
-          <span class="tag">Version 02</span>
+          <span class="tag">Option 02</span>
           <h3>Editorial Studio</h3>
-          <div class="sub-name"><span data-lang="en">Story-Led Boutique</span><span data-lang="zh">杂志导读版</span></div>
-          <p data-lang="en">Centered two-tier masthead, full-width visual hero with frosted card, sticky left-column section intros, and top horizontal Shop filters.</p>
-          <p data-lang="zh">居中双层品牌头 + 全宽实景浮卡 Hero + 左侧固定导读分栏 + 商城顶部横向筛选。</p>
+          <div class="sub-name"><span data-lang="en">Curated &amp; Story-Led</span><span data-lang="zh">杂志策展版</span></div>
+          <p data-lang="en">Centered two-tier masthead, full-width store photography hero, asymmetric section splits, and a sleek top horizontal filter bar on Shop.</p>
+          <p data-lang="zh">居中双层品牌头、全宽实景浮卡首屏、左侧固定导读错落分栏，以及商城顶部横向筛选。</p>
           <div class="rationale-box">
-            <strong data-lang="en">Why This Works</strong><strong data-lang="zh">设计思路 Why</strong>
-            <span data-lang="en">Breaks out of generic template stacking—pairing maker stories alongside products to elevate perceived craft value.</span>
-            <span data-lang="zh">打破传统垂直堆叠模板感，用错落导读让“本土手作人故事”与商品并行呼吸，品牌调性最强。</span>
+            <strong data-lang="en">Agency Recommendation</strong><strong data-lang="zh">提案建议</strong>
+            <span data-lang="en">Elevates VEND’s maker stories and Brisbane destination appeal—ideal if you want a distinctive boutique feel that attracts quality vendors and gift buyers.</span>
+            <span data-lang="zh">最能突出 VEND 本土手作故事与布里斯班生活市集调性，适合拉升品牌溢价与招商吸引力。</span>
           </div>
-          <ul class="meta-list">
-            <li data-lang="en"><strong>Best for:</strong> Elevating gift appeal and attracting premium local makers.</li>
-            <li data-lang="zh"><strong>最适合：</strong>拉高精品调性、吸引高客单价礼品买家与商家入驻。</li>
-          </ul>
-          <a href="option-2/index.html" class="btn">Preview V2 Editorial Studio →</a>
+          <a href="option-2/index.html" class="btn"><span data-lang="en">View Editorial Studio →</span><span data-lang="zh">预览 V2 杂志策展版 →</span></a>
         </article>
 
         <article class="card">
-          <span class="tag">Version 03</span>
+          <span class="tag">Option 03</span>
           <h3>Quick Shop</h3>
-          <div class="sub-name"><span data-lang="en">High-Efficiency Retail</span><span data-lang="zh">高效速购版</span></div>
-          <p data-lang="en">Integrated header search + quick category strip, compact hero bringing New Arrivals above the fold, and compact horizontal cards.</p>
-          <p data-lang="zh">顶栏一体搜索框 + 快捷分类条 + 紧凑横幅 Hero（New Arrivals 首屏直接露出）。</p>
+          <div class="sub-name"><span data-lang="en">Fast &amp; Catalogue-First</span><span data-lang="zh">高效导购版</span></div>
+          <p data-lang="en">Header search bar paired with a quick category strip, compact hero bringing New Arrivals higher on screen, and space-saving horizontal cards.</p>
+          <p data-lang="zh">顶栏集成搜索框与快捷分类条，紧凑横幅首屏让新品直接露出，横排紧凑卡片大幅缩短页面滚动。</p>
           <div class="rationale-box">
-            <strong data-lang="en">Why This Works</strong><strong data-lang="zh">设计思路 Why</strong>
-            <span data-lang="en">Cuts vertical page scrolling by ~35% for practical Australian shoppers who want to search, filter, and buy in 1–2 clicks.</span>
-            <span data-lang="zh">贴合澳洲实用派零售效率心智，整页滚动缩短约 35%，1–2 次点击直达目标商品。</span>
+            <strong data-lang="en">Agency Recommendation</strong><strong data-lang="zh">提案建议</strong>
+            <span data-lang="en">Built for browsing speed—reduces scrolling and gets returning shoppers straight to products. Works especially well as your online catalogue grows.</span>
+            <span data-lang="zh">主打实用效率与快逛快买，页面整体更紧凑，特别适合线上 SKU 持续扩张后的高频检索场景。</span>
           </div>
-          <ul class="meta-list">
-            <li data-lang="en"><strong>Best for:</strong> Growing SKU catalogues focused on fast discovery &amp; conversion.</li>
-            <li data-lang="zh"><strong>最适合：</strong>SKU 不断增加、以检索与成交转化效率为第一优先级。</li>
-          </ul>
-          <a href="option-3/index.html" class="btn">Preview V3 Quick Shop →</a>
+          <a href="option-3/index.html" class="btn"><span data-lang="en">View Quick Shop →</span><span data-lang="zh">预览 V3 高效导购版 →</span></a>
         </article>
 
         <article class="card featured">
-          <span class="tag">Version 04 · Best for E-Commerce</span>
+          <span class="tag"><span data-lang="en">Option 04 · Recommended for E-Commerce</span><span data-lang="zh">Option 04 · 电商首选推荐</span></span>
           <h3>Market Direct</h3>
-          <div class="sub-name"><span data-lang="en">Australian Standard Marketplace</span><span data-lang="zh">澳洲电商版</span></div>
-          <p data-lang="en">Seamless centered search, 8-tile visual category strip, inline homepage quick-filter pills, framed 1:1 cards with frosted <code>+ Quick Add</code>, and accordion PDP.</p>
-          <p data-lang="zh">居中无缝搜索 + 8 宫格视觉分类直达 + 首页快筛整卡边框网格（贴底毛玻璃 <code>+ Quick Add</code>）+ 手风琴详情页。</p>
+          <div class="sub-name"><span data-lang="en">Modern Australian Marketplace</span><span data-lang="zh">标准澳洲电商版</span></div>
+          <p data-lang="en">Seamless centered search, 8-tile visual category strip, inline homepage filters, framed 1:1 cards with quick-add hover, and accordion product details.</p>
+          <p data-lang="zh">居中无缝搜索、8 宫格视觉分类直达、首页快筛整卡网格（贴底毛玻璃快速加购）与手风琴商品详情页。</p>
           <div class="rationale-box">
-            <strong data-lang="en">Why This Works</strong><strong data-lang="zh">设计思路 Why</strong>
-            <span data-lang="en">Mirrors Australia’s most trusted marketplaces (Hardtofind / Temple &amp; Webster)—instantly intuitive for local online shoppers.</span>
-            <span data-lang="zh">对标澳洲本土最成功的独立品牌电商 Hardtofind / Temple &amp; Webster，最符合澳洲主流网购直觉。</span>
+            <strong data-lang="en">Agency Recommendation</strong><strong data-lang="zh">提案建议</strong>
+            <span data-lang="en">Benchmarked against leading Australian marketplaces like Hardtofind and Temple &amp; Webster—immediately intuitive for local online shoppers.</span>
+            <span data-lang="zh">对标 Hardtofind、Temple &amp; Webster 等澳洲成熟独立品牌电商，最符合当地主流网购习惯与转化路径。</span>
           </div>
-          <ul class="meta-list">
-            <li data-lang="en"><strong>Best for:</strong> Clear Australian e-commerce feel and strong category-led conversion.</li>
-            <li data-lang="zh"><strong>最适合：</strong>追求明确“标准澳洲电商感”与清晰品类转化的首选。</li>
-          </ul>
-          <a href="option-4/index.html" class="btn">Preview V4 Market Direct →</a>
+          <a href="option-4/index.html" class="btn"><span data-lang="en">View Market Direct →</span><span data-lang="zh">预览 V4 标准澳洲电商版 →</span></a>
         </article>
 
         <article class="card featured">
-          <span class="tag">Version 05 · Most Minimal</span>
+          <span class="tag"><span data-lang="en">Option 05 · Recommended for Minimalism</span><span data-lang="zh">Option 05 · 极简美学推荐</span></span>
           <h3>Pure Minimal</h3>
-          <div class="sub-name"><span data-lang="en">Effortless Australian Minimalism</span><span data-lang="zh">极简精品版</span></div>
-          <p data-lang="en">Ultra-clean single-row 74px header (icon-triggered search drawer), calm warm-cream split hero, minimalist text category bar, and framed gallery product grid.</p>
-          <p data-lang="zh">仅 1 行 74px 顶栏（点击放大镜滑出搜索抽屉）+ 暖米色纯净左右分栏 Hero + 极简文字分类条 + 整卡细边框商品流。</p>
+          <div class="sub-name"><span data-lang="en">Calm Australian Boutique</span><span data-lang="zh">极简生活美学版</span></div>
+          <p data-lang="en">Single-row header with a clean slide-down search drawer, airy warm-cream split hero, minimalist category bar, and pared-back product grids.</p>
+          <p data-lang="zh">仅一行清爽顶栏（点击放大镜优雅展开搜索）、暖米色舒展分栏首屏、极简文字分类条与克制留白的商品网格。</p>
           <div class="rationale-box">
-            <strong data-lang="en">Why This Works</strong><strong data-lang="zh">设计思路 Why</strong>
-            <span data-lang="en">Inspired by Country Road, Koskela &amp; Seed Heritage—strips away every unnecessary box so VEND’s warm palette feels natural and timeless.</span>
-            <span data-lang="zh">对标 Country Road / Koskela / Seed Heritage 的减法设计，去掉一切多余条块，自然耐看且高级。</span>
+            <strong data-lang="en">Agency Recommendation</strong><strong data-lang="zh">提案建议</strong>
+            <span data-lang="en">Inspired by Country Road and Koskela—removes every unnecessary box so VEND’s warm palette, makers, and photography feel natural and timeless.</span>
+            <span data-lang="zh">参考 Country Road 与 Koskela 的克制美学，去掉一切多余条块，让 VEND 的暖色调与手作商品自然耐看。</span>
           </div>
-          <ul class="meta-list">
-            <li data-lang="en"><strong>Best for:</strong> Effortless simplicity, calm aesthetics, and modern Australian lifestyle positioning.</li>
-            <li data-lang="zh"><strong>最适合：</strong>追求极致简约、自然耐看与澳洲中高端生活品牌感的首选。</li>
-          </ul>
-          <a href="option-5/index.html" class="btn">Preview V5 Pure Minimal →</a>
+          <a href="option-5/index.html" class="btn"><span data-lang="en">View Pure Minimal →</span><span data-lang="zh">预览 V5 极简生活美学版 →</span></a>
         </article>
       </div>
     </section>
 
-    <!-- 03. EXECUTIVE COMPARISON MATRIX -->
-    <section class="block" id="matrix">
-      <span class="eyebrow">03 · Executive Decision Matrix</span>
-      <h2 class="sec-title" data-lang="en">Side-by-Side Comparison Matrix</h2>
-      <h2 class="sec-title" data-lang="zh">五套方案核心维度对比（老板快速决策表）</h2>
+    <!-- 03. COMPARISON -->
+    <section class="block" id="comparison">
+      <span class="eyebrow" data-lang="en">03 · Comparison</span>
+      <span class="eyebrow" data-lang="zh">03 · 方案对比</span>
+      <h2 class="sec-title" data-lang="en">At-a-glance direction guide</h2>
+      <h2 class="sec-title" data-lang="zh">五套方向核心特点对照</h2>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th><span data-lang="en">Criteria</span><span data-lang="zh">评估维度</span></th>
+              <th><span data-lang="en">Focus Area</span><span data-lang="zh">对比维度</span></th>
               <th>V1 Brisbane Classic</th>
               <th>V2 Editorial Studio</th>
               <th>V3 Quick Shop</th>
-              <th class="highlight-col">V4 Market Direct ★</th>
-              <th class="highlight-col">V5 Pure Minimal ★</th>
+              <th class="highlight-col">V4 Market Direct</th>
+              <th class="highlight-col">V5 Pure Minimal</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong data-lang="en">AU E-Commerce Feel</strong><strong data-lang="zh">澳洲主流电商感</strong></td>
-              <td class="stars">★★★★☆</td>
-              <td class="stars">★★★☆☆</td>
-              <td class="stars">★★★★★</td>
-              <td class="stars highlight-col">★★★★★</td>
-              <td class="stars highlight-col">★★★★☆</td>
+              <td><strong data-lang="en">E-Commerce Conversion</strong><strong data-lang="zh">电商转化导向</strong></td>
+              <td class="lvl-mid"><span data-lang="en">Balanced</span><span data-lang="zh">均衡</span></td>
+              <td class="lvl-mid"><span data-lang="en">Moderate</span><span data-lang="zh">适中</span></td>
+              <td class="lvl-high"><span data-lang="en">Very High</span><span data-lang="zh">极高</span></td>
+              <td class="lvl-high highlight-col"><span data-lang="en">Very High</span><span data-lang="zh">极高</span></td>
+              <td class="lvl-mid highlight-col"><span data-lang="en">High</span><span data-lang="zh">高</span></td>
             </tr>
             <tr>
-              <td><strong data-lang="en">Minimalism &amp; Clarity</strong><strong data-lang="zh">极简清爽度</strong></td>
-              <td class="stars">★★★★☆</td>
-              <td class="stars">★★★★☆</td>
-              <td class="stars">★★★☆☆</td>
-              <td class="stars highlight-col">★★★★☆</td>
-              <td class="stars highlight-col">★★★★★</td>
+              <td><strong data-lang="en">Visual Simplicity</strong><strong data-lang="zh">页面简约度</strong></td>
+              <td class="lvl-mid"><span data-lang="en">High</span><span data-lang="zh">高</span></td>
+              <td class="lvl-mid"><span data-lang="en">High</span><span data-lang="zh">高</span></td>
+              <td class="lvl-mid"><span data-lang="en">Compact</span><span data-lang="zh">紧凑</span></td>
+              <td class="lvl-mid highlight-col"><span data-lang="en">High</span><span data-lang="zh">高</span></td>
+              <td class="lvl-high highlight-col"><span data-lang="en">Very High</span><span data-lang="zh">极高</span></td>
             </tr>
             <tr>
-              <td><strong data-lang="en">Brand &amp; Craft Story</strong><strong data-lang="zh">品牌故事与调性</strong></td>
-              <td class="stars">★★★★☆</td>
-              <td class="stars">★★★★★</td>
-              <td class="stars">★★★☆☆</td>
-              <td class="stars highlight-col">★★★★☆</td>
-              <td class="stars highlight-col">★★★★★</td>
+              <td><strong data-lang="en">Brand Storytelling</strong><strong data-lang="zh">品牌故事调性</strong></td>
+              <td class="lvl-mid"><span data-lang="en">Balanced</span><span data-lang="zh">均衡</span></td>
+              <td class="lvl-high"><span data-lang="en">Very High</span><span data-lang="zh">极高</span></td>
+              <td class="lvl-mid"><span data-lang="en">Light</span><span data-lang="zh">轻量</span></td>
+              <td class="lvl-mid highlight-col"><span data-lang="en">High</span><span data-lang="zh">高</span></td>
+              <td class="lvl-high highlight-col"><span data-lang="en">Very High</span><span data-lang="zh">极高</span></td>
             </tr>
             <tr>
-              <td><strong data-lang="en">Above-the-Fold Shopping</strong><strong data-lang="zh">首屏逛买效率</strong></td>
-              <td class="stars">★★★☆☆</td>
-              <td class="stars">★★★☆☆</td>
-              <td class="stars">★★★★★</td>
-              <td class="stars highlight-col">★★★★★</td>
-              <td class="stars highlight-col">★★★★☆</td>
+              <td><strong data-lang="en">Header Style</strong><strong data-lang="zh">顶栏形态</strong></td>
+              <td><span data-lang="en">Single row</span><span data-lang="zh">单行经典</span></td>
+              <td><span data-lang="en">Centered 2-tier</span><span data-lang="zh">居中双层</span></td>
+              <td><span data-lang="en">Search + category strip</span><span data-lang="zh">搜索 + 分类条</span></td>
+              <td class="highlight-col"><span data-lang="en">Centered search + nav</span><span data-lang="zh">居中搜索 + 导航</span></td>
+              <td class="highlight-col"><span data-lang="en">Minimal single row</span><span data-lang="zh">极简单行 + 搜索抽屉</span></td>
             </tr>
             <tr>
-              <td><strong data-lang="en">All-Ages Usability</strong><strong data-lang="zh">多年龄段易用性</strong></td>
-              <td class="stars">★★★★★</td>
-              <td class="stars">★★★★☆</td>
-              <td class="stars">★★★★☆</td>
-              <td class="stars highlight-col">★★★★★</td>
-              <td class="stars highlight-col">★★★★☆</td>
-            </tr>
-            <tr>
-              <td><strong data-lang="en">Summary</strong><strong data-lang="zh">一句话定位</strong></td>
-              <td><span data-lang="en">Timeless &amp; steady</span><span data-lang="zh">稳妥耐看的经典标杆</span></td>
-              <td><span data-lang="en">Boutique magazine feel</span><span data-lang="zh">强市集气质的杂志风</span></td>
-              <td><span data-lang="en">Fast utility shopping</span><span data-lang="zh">极致效率的速购货架</span></td>
-              <td class="highlight-col"><span data-lang="en">Standard AU marketplace</span><span data-lang="zh">最标准的澳洲平台电商</span></td>
-              <td class="highlight-col"><span data-lang="en">Natural high-end minimal</span><span data-lang="zh">最自然的高端极简精品</span></td>
+              <td><strong data-lang="en">Best Suited For</strong><strong data-lang="zh">最适合场景</strong></td>
+              <td><span data-lang="en">Low-risk all-rounder</span><span data-lang="zh">稳妥耐看的全面升级</span></td>
+              <td><span data-lang="en">Boutique brand elevation</span><span data-lang="zh">强市集策展与品牌调性</span></td>
+              <td><span data-lang="en">Fast repeat shopping</span><span data-lang="zh">高频搜索与快速下单</span></td>
+              <td class="highlight-col"><span data-lang="en">Classic AU marketplace</span><span data-lang="zh">标准澳洲主流电商体验</span></td>
+              <td class="highlight-col"><span data-lang="en">Refined modern minimalism</span><span data-lang="zh">自然耐看的澳洲极简精品</span></td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- 04. COMPLETE 20-PAGE SITE MAP -->
-    <section class="pages-box" id="sitemap">
-      <span class="eyebrow">04 · Full 20-Page Interactive Prototype</span>
-      <h3 style="margin:0 0 6px;font-family:'Rubik',sans-serif;font-size:1.3rem;" data-lang="en">Complete 20-Page Site Map (All 5 Editions)</h3>
-      <h3 style="margin:0 0 6px;font-family:'Rubik',sans-serif;font-size:1.3rem;" data-lang="zh">全站 20 个页面直达入口（V1–V5 完整覆盖）</h3>
-      <p style="margin:0;color:var(--muted);font-size:14px;" data-lang="en">Tip: Inside any page, use the floating <strong>Version Switcher</strong> at the bottom-right to compare V1–V5 on the exact same screen.</p>
-      <p style="margin:0;color:var(--muted);font-size:14px;" data-lang="zh">提示：进入任意页面后，可使用右下角悬浮 <strong>Version Switcher</strong> 一键在 V1–V5 之间切换对比同一个页面。</p>
+    <!-- 04. FULL PAGE DIRECTORY -->
+    <section class="pages-box" id="prototype">
+      <span class="eyebrow" data-lang="en">04 · Full Page Directory</span>
+      <span class="eyebrow" data-lang="zh">04 · 全站页面目录</span>
+      <h3 style="margin:0 0 6px;font-family:'Rubik',sans-serif;font-size:1.3rem;" data-lang="en">Explore any page across all five directions</h3>
+      <h3 style="margin:0 0 6px;font-family:'Rubik',sans-serif;font-size:1.3rem;" data-lang="zh">全站 20 个核心页面直达入口</h3>
+      <p style="margin:0;color:var(--muted);font-size:14px;" data-lang="en">Jump directly to any page below, or use the floating switcher at the bottom-right while browsing to compare layouts side by side.</p>
+      <p style="margin:0;color:var(--muted);font-size:14px;" data-lang="zh">可直接点击进入任意页面，或在浏览任意页面时通过右下角悬浮条一键切换 V1–V5 对比。</p>
       <div class="pages-grid">
         <div class="page-chip"><strong>Home</strong><div class="page-links"><a href="option-1/index.html">V1</a><a href="option-2/index.html">V2</a><a href="option-3/index.html">V3</a><a href="option-4/index.html">V4</a><a href="option-5/index.html">V5</a></div></div>
         <div class="page-chip"><strong>Shop All Products</strong><div class="page-links"><a href="option-1/shop.html">V1</a><a href="option-2/shop.html">V2</a><a href="option-3/shop.html">V3</a><a href="option-4/shop.html">V4</a><a href="option-5/shop.html">V5</a></div></div>
@@ -416,6 +381,36 @@
         <div class="page-chip"><strong>Returns &amp; Refunds</strong><div class="page-links"><a href="option-1/returns.html">V1</a><a href="option-2/returns.html">V2</a><a href="option-3/returns.html">V3</a><a href="option-4/returns.html">V4</a><a href="option-5/returns.html">V5</a></div></div>
         <div class="page-chip"><strong>Terms &amp; Conditions</strong><div class="page-links"><a href="option-1/terms.html">V1</a><a href="option-2/terms.html">V2</a><a href="option-3/terms.html">V3</a><a href="option-4/terms.html">V4</a><a href="option-5/terms.html">V5</a></div></div>
         <div class="page-chip"><strong>Privacy Policy</strong><div class="page-links"><a href="option-1/privacy.html">V1</a><a href="option-2/privacy.html">V2</a><a href="option-3/privacy.html">V3</a><a href="option-4/privacy.html">V4</a><a href="option-5/privacy.html">V5</a></div></div>
+      </div>
+    </section>
+
+    <!-- NEXT STEPS -->
+    <section class="next-steps">
+      <div>
+        <h3 data-lang="en">Recommended Next Steps</h3>
+        <h3 data-lang="zh">下一步推进建议</h3>
+        <p data-lang="en">Once you’ve selected your preferred direction, we can move smoothly from prototype to live WordPress &amp; WooCommerce build.</p>
+        <p data-lang="zh">选定心仪的排版方向后，我们将按以下三步快速推进至正式站点上线。</p>
+      </div>
+      <div class="steps-row">
+        <div class="step-box">
+          <span>Step 01</span>
+          <strong data-lang="en">Select a Direction</strong><strong data-lang="zh">确认首选方向</strong>
+          <small data-lang="en">Choose your preferred layout (or mix elements you love across versions).</small>
+          <small data-lang="zh">选定主方向（也支持将不同版本里喜欢的模块组合微调）。</small>
+        </div>
+        <div class="step-box">
+          <span>Step 02</span>
+          <strong data-lang="en">Finalise Content &amp; Imagery</strong><strong data-lang="zh">定稿图文素材</strong>
+          <small data-lang="en">Swap in final product photos, store policies, and any copy refinements.</small>
+          <small data-lang="zh">替换正式商品实拍图、完善政策文案与细节调整。</small>
+        </div>
+        <div class="step-box">
+          <span>Step 03</span>
+          <strong data-lang="en">Theme Implementation</strong><strong data-lang="zh">上线开发落地</strong>
+          <small data-lang="en">Build the approved design directly into your WordPress &amp; WooCommerce site.</small>
+          <small data-lang="zh">将定稿设计直接落地到 WordPress / WooCommerce 线上环境。</small>
+        </div>
       </div>
     </section>
   </div>
