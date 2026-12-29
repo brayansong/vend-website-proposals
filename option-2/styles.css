@@ -181,6 +181,9 @@ p { margin: 0 0 1rem; color: var(--vend-muted); }
   border-bottom: 1px solid var(--vend-border);
   text-align: center;
 }
+.page-hero > .container:not(.page-hero-split) > div[style*="display:flex"] {
+  justify-content: center;
+}
 .page-hero-split {
   display: grid;
   grid-template-columns: 1fr 1fr;
