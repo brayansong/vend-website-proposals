@@ -25,4 +25,8 @@ Preview Hub: `http://localhost:8080/` (`index.html`)
 - Wrote full professional design rationale & client presentation document in `DESIGN_PROPOSAL.md` AND embedded it directly into the `http://localhost:8080/` (`index.html`) comparison hub with a 1-click **English (AU) / 中文版** bilingual toggle (`?lang=en` / `?lang=zh` supported).
 
 ## Next Steps
-- Present `http://localhost:8080/` to the client/boss to pick the winning version, then proceed to final refinement or WordPress/Avada/WooCommerce theme implementation.
+- **Live Client Preview (GitHub Pages)**:
+  - English (AU) Proposal Hub: `https://brayansong.github.io/vend-website-proposals/?lang=en`
+  - Chinese Proposal Hub: `https://brayansong.github.io/vend-website-proposals/?lang=zh`
+  - GitHub Repository: `https://github.com/brayansong/vend-website-proposals`
+- Share the live HTTPS link with the client/boss to pick the winning version, then proceed to final refinement or WordPress/Avada/WooCommerce theme implementation.
